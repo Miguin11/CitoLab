@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CitoLab - Laboratório Virtual de Citologia</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-light: #d1fae5;
+            --secondary: #06b6d4;
+            --accent: #8b5cf6;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-main: #f8fafc;
+            --white: #ffffff;
+            --radius: 16px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 30px -10px rgba(16, 185, 129, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* HEADER & HERO */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 50%, #064e3b 100%);
+            color: var(--white);
+            padding: 5rem 1.5rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 140%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .badge-hero {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #ffffff, #35755c);
+            -webkit-text-fill-color:rgb(20, 95, 1);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            max-width: 650px;
+            margin: 0 auto 2rem;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            max-width: 900px;
+            margin: -2.5rem auto 2rem;
+            border-radius: 50px;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 18px;
+            border-radius: 30px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* INTRO CARDS */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .intro-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            transition: var(--transition);
+        }
+
+        .intro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .intro-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+        }
+
+        /* AULAS RÁPIDAS */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .lesson-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .lesson-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .lesson-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: var(--dark);
+        }
+
+        .lesson-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .lesson-tag {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* CÉLULA INTERATIVA */
+        .interactive-cell-wrapper {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 850px) {
+            .interactive-cell-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cell-canvas-container {
+            position: relative;
+            background: radial-gradient(circle, #e6fffa 0%, #f0fdf4 100%);
+            border-radius: 50%;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px dashed rgba(16, 185, 129, 0.4);
+            box-shadow: inset 0 0 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .organelle-pin {
+            position: absolute;
+            background: var(--white);
+            color: var(--dark);
+            border: 2px solid var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .organelle-pin:hover, .organelle-pin.active {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Pin Positions */
+        #pin-nucleo { top: 40%; left: 35%; }
+        #pin-mitocondria { top: 22%; left: 65%; }
+        #pin-ribossomo { bottom: 25%; left: 25%; }
+        #pin-golgi { bottom: 30%; right: 22%; }
+        #pin-membrana { top: 12%; left: 28%; }
+        #pin-reticulo { top: 60%; left: 45%; }
+
+        .cell-details-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: var(--radius);
+            border-left: 6px solid var(--primary);
+        }
+
+        .cell-details-card h3 {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .cell-details-card .analogy-box {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background: var(--primary-light);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #065f46;
+            font-weight: 500;
+        }
+
+        /* QUIZ */
+        .quiz-container {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .quiz-progress-bar {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            width: 25%;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 0.8rem;
+        }
+
+        .quiz-option-btn {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .quiz-option-btn:hover {
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .quiz-option-btn.correct {
+            background: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+
+        .quiz-option-btn.wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .quiz-next-btn {
+            margin-top: 1.5rem;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            float: right;
+            display: none;
+            transition: var(--transition);
+        }
+
+        .quiz-next-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* RESUMO & BUSCA */
+        .summary-search {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .summary-search input {
+            width: 100%;
+            padding: 1rem 1.2rem 1rem 3rem;
+            border-radius: 30px;
+            border: 2px solid #e2e8f0;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .summary-search input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        .summary-search i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .summary-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .summary-item h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-item p {
+            color: var(--text-light);
+            font-size: 0.92rem;
+        }
+
+        /* MODAL DE AULAS */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            padding: 2.5rem;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: #94a3b8;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        footer strong {
+            color: var(--white);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO HEADER -->
+    <header id="inicio">
+        <div class="badge-hero">
+            <i class="fa-solid fa-dna"></i> Laboratório Virtual de Biologia
+        </div>
+        <h1>CitoLab Interativo</h1>
+        <p>Explore as estruturas fundamentais da vida através de simulações interativas, resumos inteligentes e quizzes dinâmicos.</p>
+    </header>
+
+    <!-- NAVEGAÇÃO FLUTUANTE -->
+    <nav>
+        <a href="#inicio" class="active"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="#aulas"><i class="fa-solid fa-book-open"></i> Aulas</a>
+        <a href="#celula"><i class="fa-solid fa-circle-nodes"></i> Célula 360°</a>
+        <a href="#quiz"><i class="fa-solid fa-gamepad"></i> Quiz</a>
+        <a href="#resumo"><i class="fa-solid fa-list-check"></i> Resumo</a>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- SEÇÃO: O QUE É CITOLOGIA -->
+        <section>
+            <div class="section-header">
+                <h2>O Mundo Invisível da Citologia</h2>
+                <p>A citologia (ou biologia celular) é o ramo da ciência que investiga as unidades morphofisiológicas fundamentais dos seres vivos.</p>
+            </div>
+
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <div class="intro-icon"><i class="fa-solid fa-microscope"></i></div>
+                    <h3>Teoria Celular</h3>
+                    <p>Todos os seres vivos são formados por células, onde ocorrem todos os processos metabólicos essenciais à vida.</p>
+                </div>
+                <div class="intro-card">
+                    <div class="intro-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <h3>Complexidade Estrutural</h3>
+                    <p>Desde organismos unicelulares simples até sistemas multicelulares humanos com trilhões de células especializadas.</p>
+                </div>
+                <div class="intro-card">
+                    <div class="intro-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Fábricas de Energia</h3>
+                    <p>Cada célula atua como uma cidade microscópica organizada com transporte, processamento de energia e síntese proteica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: AULAS RÁPIDAS -->
+        <section id="aulas">
+            <div class="section-header">
+                <h2>Aulas Rápidas & Conceitos</h2>
+                <p>Clique em qualquer tópico para abrir a explicação detalhada para o Ensino Médio.</p>
+            </div>
+
+            <div class="lessons-grid">
+                <div class="lesson-card" onclick="openModal('cell-basic')">
+                    <span class="lesson-tag">Módulo 1</span>
+                    <h3>O que é uma Célula?</h3>
+                    <p>A unidade básica, estrutural e funcional de qualquer organismo vivo.</p>
+                </div>
+
+                <div class="lesson-card" onclick="openModal('pro-vs-eu')">
+                    <span class="lesson-tag">Módulo 2</span>
+                    <h3>Procarionte vs Eucarionte</h3>
+                    <p>Compreenda a presença de carioteca, complexidade e exemplos práticos.</p>
+                </div>
+
+                <div class="lesson-card" onclick="openModal('animal-vs-veg')">
+                    <span class="lesson-tag">Módulo 3</span>
+                    <h3>Animal vs Vegetal</h3>
+                    <p>Cloroplastos, parede celular de celulose e vacúolos gigantes explicados.</p>
+                </div>
+
+                <div class="lesson-card" onclick="openModal('organelles')">
+                    <span class="lesson-tag">Módulo 4</span>
+                    <h3>Rede de Organelas</h3>
+                    <p>Como o maquinário celular trabalha em perfeita harmonia biológica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CÉLULA INTERATIVA -->
+        <section id="celula">
+            <div class="section-header">
+                <h2>Explorador Celular Interativo</h2>
+                <p>Clique nas organelas identificadas para investigar suas funções bioquímicas e analogias.</p>
+            </div>
+
+            <div class="interactive-cell-wrapper">
+                <!-- Diagrama Celular com Pins -->
+                <div class="cell-canvas-container">
+                    <div class="organelle-pin" id="pin-nucleo" onclick="selectOrganelle('nucleo')">
+                        <i class="fa-solid fa-atom"></i> Núcleo
+                    </div>
+                    <div class="organelle-pin" id="pin-mitocondria" onclick="selectOrganelle('mitocondria')">
+                        <i class="fa-solid fa-fire-flame-curved"></i> Mitocôndria
+                    </div>
+                    <div class="organelle-pin" id="pin-ribossomo" onclick="selectOrganelle('ribossomo')">
+                        <i class="fa-solid fa-ellipsis"></i> Ribossomo
+                    </div>
+                    <div class="organelle-pin" id="pin-golgi" onclick="selectOrganelle('golgi')">
+                        <i class="fa-solid fa-box-open"></i> Complexo Golgiense
+                    </div>
+                    <div class="organelle-pin" id="pin-membrana" onclick="selectOrganelle('membrana')">
+                        <i class="fa-solid fa-shield-halved"></i> Membrana
+                    </div>
+                    <div class="organelle-pin" id="pin-reticulo" onclick="selectOrganelle('reticulo')">
+                        <i class="fa-solid fa-network-wired"></i> Retículo
+                    </div>
+                </div>
+
+                <!-- Painel Informativo -->
+                <div class="cell-details-card" id="organelle-info">
+                    <span style="font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase;">Organela Selecionada</span>
+                    <h3 id="org-title">Núcleo Celular</h3>
+                    <p id="org-desc">É o centro de comando da célula eucarionte. Armazena o material genético (DNA) na forma de cromatina e coordena todas as atividades celulares, incluindo o crescimento, síntese proteica e divisão celular.</p>
+                    <div class="analogy-box" id="org-analogy">
+                        💡 <strong>Analogia:</strong> Funciona como a <em>Prefeitura ou Sala de Comando</em> de uma grande cidade industrial.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: QUIZ INTERATIVO -->
+        <section id="quiz">
+            <div class="section-header">
+                <h2>Desafio Citológico</h2>
+                <p>Teste seus conhecimentos com questões frequentes do ENEM e vestibulares.</p>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quiz-progress"></div>
+                </div>
+
+                <div id="quiz-body">
+                    <div class="quiz-question" id="quiz-q-text">Carregando pergunta...</div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                    <button class="quiz-next-btn" id="quiz-next" onclick="nextQuestion()">Próxima Questão <i class="fa-solid fa-arrow-right"></i></button>
+                    <div style="clear: both;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: RESUMO PARA PROVA -->
+        <section id="resumo">
+            <div class="section-header">
+                <h2>Guia Rápido de Estudos</h2>
+                <p>Pesquise instantaneamente por organelas e termos para a sua prova.</p>
+            </div>
+
+            <div class="summary-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="summary-filter" placeholder="Ex: Lisossomo, DNA, ATP, Parede..." oninput="filterSummary()">
+            </div>
+
+            <div class="summary-grid" id="summary-list">
+                <div class="summary-item" data-keywords="nucleo dna cromatina carioteca comando">
+                    <h4><i class="fa-solid fa-circle-dot"></i> Núcleo</h4>
+                    <p>Armazenamento do DNA, controle da expressão gênica e replicação celular.</p>
+                </div>
+                <div class="summary-item" data-keywords="mitocondria energia atp respiracao celular cristas">
+                    <h4><i class="fa-solid fa-fire"></i> Mitocôndria</h4>
+                    <p>Produção de ATP (energia) via Respiração Celular aeróbica. Possui DNA próprio.</p>
+                </div>
+                <div class="summary-item" data-keywords="ribossomo sintese proteinas rna r">
+                    <h4><i class="fa-solid fa-cube"></i> Ribossomos</h4>
+                    <p>Responsáveis pela tradução e síntese de proteínas a partir do RNA mensageiro.</p>
+                </div>
+                <div class="summary-item" data-keywords="reticulo endoplasmatico rugoso liso lipideos">
+                    <h4><i class="fa-solid fa-network-wired"></i> Retículo Endoplasmático</h4>
+                    <p><strong>Rugoso:</strong> Síntese de proteínas de exportação. <strong>Liso:</strong> Síntese de lipídios e desintoxicação.</p>
+                </div>
+                <div class="summary-item" data-keywords="complexo golgiense secrecao vesiculas exportacao">
+                    <h4><i class="fa-solid fa-boxes-packing"></i> Complexo Golgiense</h4>
+                    <p>Modificação, empacotamento, secreção celular e formação dos lisossomos e acrossomo.</p>
+                </div>
+                <div class="summary-item" data-keywords="lisossomos digestao autofagia autofagia celular">
+                    <h4><i class="fa-solid fa-recycle"></i> Lisossomos</h4>
+                    <p>Digestão intracelular (heterofagia) e reciclagem de organelas velhas (autofagia).</p>
+                </div>
+                <div class="summary-item" data-keywords="membrana plasmatica bicamada lipidica mosaico fluido permeabilidade seletiva">
+                    <h4><i class="fa-solid fa-shield"></i> Membrana Plasmática</h4>
+                    <p>Bicamada fosfolipídica modelo mosaico fluido com permeabilidade seletiva.</p>
+                </div>
+                <div class="summary-item" data-keywords="cloroplastos fotossintese clorofila vegetal">
+                    <h4><i class="fa-solid fa-leaf"></i> Cloroplastos (Vegetal)</h4>
+                    <p>Realização da fotossíntese para produzir glicose a partir da luz solar.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE AULAS -->
+    <div class="modal" id="lesson-modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModalDirect()">&times;</span>
+            <div id="modal-body-content"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p><strong>CitoLab</strong> • Projeto Educacional de Biologia & Citologia para o Ensino Médio</p>
+        <p style="margin-top: 6px; font-size: 0.85rem;">Desenvolvido para estudo e apresentações acadêmicas.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // --- BASE DE DADOS DAS ORGANELAS ---
+        const organelleData = {
+            nucleo: {
+                title: "Núcleo Celular",
+                desc: "É o centro de comando da célula eucarionte. Armazena o material genético (DNA) na forma de cromatina e coordena todas as atividades metabólicas, como crescimento e divisão celular.",
+                analogy: "💡 Analogia: A Prefeitura / Sala de Comando que guarda as plantas mestras da cidade."
+            },
+            mitocondria: {
+                title: "Mitocôndria",
+                desc: "Responsável pela respiração celular aeróbica, transformando nutrientes (glicose) e oxigênio em moléculas de alta energia (ATP). Apresenta DNA próprio e dupla membrana.",
+                analogy: "💡 Analogia: A Usina Termelétrica que fornece toda a eletricidade para a fábrica."
+            },
+            ribossomo: {
+                title: "Ribossomos",
+                desc: "Pequenos complexos de RNA ribossômico e proteínas que realizam a síntese de proteínas (tradução gênica), presentes em células procariontes e eucariontes.",
+                analogy: "💡 Analogia: Os Operários da linha de montagem manufaturando peças essenciais."
+            },
+            golgi: {
+                title: "Complexo Golgiense",
+                desc: "Conjunto de sáculos empilhados que recebe, modifica, empacota e envia substâncias (como proteínas) para dentro ou fora da célula por vesículas.",
+                analogy: "💡 Analogia: A Agência dos Correios e Centro de Distribuição e Logística."
+            },
+            membrana: {
+                title: "Membrana Plasmática",
+                desc: "Bicamada lipídica com proteínas inseridas (mosaico fluido). Regula o que entra e sai da célula através de permeabilidade seletiva, transporte ativo e passivo.",
+                analogy: "💡 Analogia: A Portaria / Alfândega de segurança com catracas inteligentes."
+            },
+            reticulo: {
+                title: "Retículo Endoplasmático",
+                desc: "Rede membranosa dividida em Rugoso (associado a ribossomos, síntese de proteínas) e Liso (sem ribossomos, síntese de lipídios e desintoxicação celular).",
+                analogy: "💡 Analogia: As Rodovias e Esteiras industriais de transporte interno da fábrica."
+            }
+        };
+
+        function selectOrganelle(key) {
+            const data = organelleData[key];
+            if (!data) return;
+
+            document.querySelectorAll('.organelle-pin').forEach(pin => pin.classList.remove('active'));
+            const activePin = document.getElementById(`pin-${key}`);
+            if(activePin) activePin.classList.add('active');
+
+            document.getElementById('org-title').innerText = data.title;
+            document.getElementById('org-desc').innerText = data.desc;
+            document.getElementById('org-analogy').innerHTML = data.analogy;
+        }
+
+        // --- AULAS / MODAL ---
+        const lessonsData = {
+            'cell-basic': {
+                title: "O que é uma Célula?",
+                content: `
+                    <p>A <strong>célula</strong> é a menor unidade viva com capacidade reprodutiva e metabólica autônoma. Segundo a Teoria Celular (formulada por Schleiden e Schwann):</p>
+                    <ul style="margin: 1rem 0 1rem 1.5rem; line-height: 1.8;">
+                        <li>Todos os seres vivos são constituídos por células (com exceção controversa dos vírus).</li>
+                        <li>Todas as reações químicas vitais ocorrem no meio celular.</li>
+                        <li>Novas células só surgem a partir da divisão de células preexistentes (Biogênese).</li>
+                    </ul>
+                `
+            },
+            'pro-vs-eu': {
+                title: "Procarionte vs Eucarionte",
+                content: `
+                    <p>A principal distinção evolutiva reside na organização do material genético:</p>
+                    <div style="margin-top: 1rem;">
+                        <p><strong>🔹 Procariontes (Bactérias e Arqueas):</strong> Não possuem envoltório nuclear (carioteca). O DNA circular fica disperso no citoplasma (nucleoide). Não possuem organelas membranosas.</p>
+                        <br>
+                        <p><strong>🔹 Eucariontes (Animais, Plantas, Fungos, Protozoários):</strong> Possuem núcleo delimitado por carioteca e citoplasma repleto de organelas membranosas especializadas.</p>
+                    </div>
+                `
+            },
+            'animal-vs-veg': {
+                title: "Célula Animal vs Célula Vegetal",
+                content: `
+                    <p>Ambas são eucariontes, mas adaptadas a modos de vida diferentes:</p>
+                    <ul style="margin: 1rem 0 1rem 1.5rem; line-height: 1.8;">
+                        <li><strong>Exclusivo de Vegetais:</strong> Parede celular celulósica (rigidez), Cloroplastos (fotossíntese) e Grande Vacúolo Central (regulação osmótica).</li>
+                        <li><strong>Mais comum em Animais:</strong> Centríolos evidentes e Lisossomos abundantes para digestão intracelular ativa.</li>
+                    </ul>
+                `
+            },
+            'organelles': {
+                title: "A Rede de Organelas",
+                content: `
+                    <p>Nenhuma organela trabalha isolada! Por exemplo, a síntese de uma enzima digestiva envolve:</p>
+                    <ol style="margin: 1rem 0 1rem 1.5rem; line-height: 1.8;">
+                        <li>Transcrição do RNA no <strong>Núcleo</strong>.</li>
+                        <li>Tradução da proteína no <strong>Retículo Endoplasmático Rugoso</strong>.</li>
+                        <li>Empacotamento e ativação no <strong>Complexo Golgiense</strong>.</li>
+                        <li>Energia em forma de ATP fornecida pela <strong>Mitocôndria</strong>.</li>
+                    </ol>
+                `
+            }
+        };
+
+        function openModal(key) {
+            const data = lessonsData[key];
+            if (!data) return;
+            document.getElementById('modal-body-content').innerHTML = `
+                <h2 style="color: var(--dark); margin-bottom: 1rem; font-size: 1.6rem;">${data.title}</h2>
+                ${data.content}
+            `;
+            document.getElementById('lesson-modal').style.display = 'flex';
+        }
+
+        function closeModal(e) {
+            if (e.target.id === 'lesson-modal') {
+                document.getElementById('lesson-modal').style.display = 'none';
+            }
+        }
+
+        function closeModalDirect() {
+            document.getElementById('lesson-modal').style.display = 'none';
+        }
+
+        // --- QUIZ INTERATIVO ---
+        const quizQuestions = [
+            {
+                q: "Qual organela é conhecida como a 'usina de energia' da célula por sintetizar ATP?",
+                options: ["Complexo Golgiense", "Mitocôndria", "Lisossomo", "Ribossomo"],
+                correct: 1,
+                explanation: "A mitocôndria realiza a respiração celular aeróbica, que gera a maior parte do ATP utilizado no trabalho celular."
+            },
+            {
+                q: "Qual dessas estruturas está presente nas células vegetais, mas AUSENTE nas animais?",
+                options: ["Mitocôndria", "Membrana Plasmática", "Cloroplasto", "Retículo Endoplasmático"],
+                correct: 2,
+                explanation: "Os cloroplastos contêm clorofila e realizam a fotossíntese, sendo exclusivos de células vegetais e algas."
+            },
+            {
+                q: "Células procariontes (como bactérias) diferenciam-se das eucariontes principalmente por:",
+                options: ["Não possuírem carioteca (núcleo delimitado)", "Não possuírem ribossomos", "Não possuírem material genético", "Possuírem cloroplastos gigantes"],
+                correct: 0,
+                explanation: "Células procariontes não possuem membrana nuclear (carioteca); o DNA fica concentrado na região nucleoide."
+            },
+            {
+                q: "Qual organela é responsável pela digestão intracelular e autofagia?",
+                options: ["Ribossomo", "Centríolo", "Lisossomo", "Vacúolo"],
+                correct: 2,
+                explanation: "Os lisossomos contêm enzimas digestivas (hidrolases ácidas) que digerem partículas fagocitadas e organelas envelhecidas."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const q = quizQuestions[currentQuestion];
+            document.getElementById('quiz-q-text').innerText = `${currentQuestion + 1}. ${q.q}`;
+            document.getElementById('quiz-progress').style.width = `${((currentQuestion + 1) / quizQuestions.length) * 100}%`;
+           
+            const optsContainer = document.getElementById('quiz-options');
+            optsContainer.innerHTML = '';
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.style.display = 'none';
+            document.getElementById('quiz-next').style.display = 'none';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option-btn';
+                btn.innerHTML = `<span>${opt}</span> <i class="fa-regular fa-circle"></i>`;
+                btn.onclick = () => checkAnswer(index, btn);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, clickedBtn) {
+            const q = quizQuestions[currentQuestion];
+            const buttons = document.querySelectorAll('.quiz-option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById('quiz-feedback');
+
+            if (selectedIndex === q.correct) {
+                clickedBtn.classList.add('correct');
+                clickedBtn.querySelector('i').className = 'fa-solid fa-circle-check';
+                feedback.style.background = '#d1fae5';
+                feedback.style.color = '#065f46';
+                feedback.innerHTML = `<strong>✨ Resposta Correta!</strong> ${q.explanation}`;
+                score++;
+            } else {
+                clickedBtn.classList.add('wrong');
+                clickedBtn.querySelector('i').className = 'fa-solid fa-circle-xmark';
+                buttons[q.correct].classList.add('correct');
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#991b1b';
+                feedback.innerHTML = `<strong>❌ Incorreto.</strong> ${q.explanation}`;
+            }
+
+            feedback.style.display = 'block';
+            document.getElementById('quiz-next').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            const body = document.getElementById('quiz-body');
+            body.innerHTML = `
+                <div style="text-align: center; padding: 1.5rem;">
+                    <div style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1rem;">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Quiz Finalizado!</h3>
+                    <p style="color: var(--text-light); font-size: 1.1rem; margin-bottom: 1.5rem;">
+                        Você acertou <strong>${score}</strong> de <strong>${quizQuestions.length}</strong> questões!
+                    </p>
+                    <button class="quiz-next-btn" style="display: inline-block; float: none;" onclick="restartQuiz()">
+                        <i class="fa-solid fa-rotate-right"></i> Tentar Novamente
+                    </button>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            location.reload();
+        }
+
+        // --- BUSCA NO RESUMO ---
+        function filterSummary() {
+            const input = document.getElementById('summary-filter').value.toLowerCase();
+            const items = document.querySelectorAll('.summary-item');
+
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                const keywords = item.getAttribute('data-keywords') || '';
+                if (text.includes(input) || keywords.includes(input)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Inicializar
+        window.onload = () => {
+            loadQuestion();
+            selectOrganelle('nucleo');
+        };
+    </script>
+</body>
+</html>
